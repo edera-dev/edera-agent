@@ -1,0 +1,23 @@
+# A minimal Sandbox that runs on the Edera runtime.
+#
+# This is the fastest way to prove Edera isolation works: no persistent
+# storage, a tiny image, and a shell you can exec into. The only Edera-
+# specific line is `runtimeClassName: edera`.
+apiVersion: agents.x-k8s.io/v1beta1
+kind: Sandbox
+metadata:
+  name: edera-minimal
+spec:
+  podTemplate:
+    spec:
+      runtimeClassName: edera
+      containers:
+        - name: main
+          image: public.ecr.aws/docker/library/alpine:3.20
+          command: ["sleep", "infinity"]
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              memory: "256Mi"

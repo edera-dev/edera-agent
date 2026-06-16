@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Pull the upstream vscode-sandbox base directly from the Agent Sandbox repo,
+# pinned to the same release we install the controller from. This mirrors the
+# upstream overlay pattern (examples/vscode-sandbox/overlays/{gvisor,kata}) and
+# avoids vendoring a copy of the base manifest.
+resources:
+- github.com/kubernetes-sigs/agent-sandbox/examples/vscode-sandbox/base?ref=v0.5.0rc1
+
+# Add the "edera" runtimeClassName and size the workload for an Edera zone.
+patches:
+- path: patch-edera.yaml
+  target:
+    kind: Sandbox
+    name: sandbox-example

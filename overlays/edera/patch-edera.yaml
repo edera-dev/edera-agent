@@ -1,0 +1,22 @@
+apiVersion: agents.x-k8s.io/v1beta1
+kind: Sandbox
+metadata:
+  name: sandbox-example
+spec:
+  podTemplate:
+    spec:
+      # The only line required to switch the sandbox onto Edera.
+      runtimeClassName: edera
+      containers:
+        - name: devcontainer-main
+          # Size for an Edera zone: Edera maps the memory *limit* to the zone's
+          # max (default is only 1024M without one), and the envbuilder build
+          # needs more than the upstream 4Gi ephemeral cap.
+          resources:
+            requests:
+              cpu: "1000m"
+              memory: "8Gi"
+              ephemeral-storage: "20Gi"
+            limits:
+              memory: "8Gi"
+              ephemeral-storage: "20Gi"
